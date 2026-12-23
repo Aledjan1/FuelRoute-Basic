@@ -1,0 +1,645 @@
+/* =========================
+   BASE
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+.app {
+  --bg: #101214;
+  --panel: #1a1e21;
+  --field: #22272b;
+  --line: #424a50;
+  --text: #f4f5f6;
+  --muted: #aeb8be;
+  --accent: #c5f76b;
+  --accent-ink: #14200c;
+  --primary: #c5f76b;
+  --primary-hover: #b8ed56;
+  --error: #ff9195;
+
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+
+  min-height: 100vh;
+  padding: 24px clamp(16px, 3vw, 40px);
+}
+
+/* =========================
+   LIGHT MODE
+========================= */
+
+.app.light-mode {
+  --bg: #f2f5f7;
+  --panel: #ffffff;
+  --field: #f8fafb;
+  --line: #cbd4dc;
+  --text: #18232b;
+  --muted: #536570;
+  --accent: #006849;
+  --accent-ink: #ffffff;
+  --primary: #c5f76b;
+  --primary-hover: #b4ed50;
+  --error: #b42331;
+
+  color-scheme: light;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+
+  background: var(--primary);
+  color: #14200c;
+
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -1.4px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.brand h1 span {
+  color: var(--accent);
+}
+
+.brand p {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================
+   THEME SWITCHER
+========================= */
+
+.theme-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: var(--panel);
+}
+
+.theme-switch button {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 36px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--muted);
+
+  font-size: 22px;
+}
+
+.theme-switch button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-areas:
+    "vehicle journey"
+    "results results";
+
+  gap: 16px;
+  align-items: stretch;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  padding: clamp(16px, 2vw, 24px);
+
+  min-width: 0;
+}
+
+.panel h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  letter-spacing: -0.55px;
+}
+
+.vehicle-panel {
+  grid-area: vehicle;
+}
+
+.journey-panel {
+  grid-area: journey;
+}
+
+.results-panel {
+  grid-area: results;
+}
+
+/* =========================
+   VEHICLE PREVIEW
+========================= */
+
+.vehicle-preview {
+  height: 158px;
+
+  background: var(--field);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+
+  overflow: hidden;
+  margin-bottom: 18px;
+
+  display: grid;
+  place-items: center;
+}
+
+.vehicle-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vehicle-empty {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 12px;
+}
+
+/* =========================
+   INPUT FIELDS
+========================= */
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 9px;
+
+  background: var(--field);
+  color: var(--text);
+
+  outline: none;
+}
+
+.field select {
+  padding-right: 7px;
+}
+
+.field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.unit-field {
+  display: flex;
+  align-items: center;
+
+  border: 1px solid var(--line);
+  border-radius: 9px;
+
+  background: var(--field);
+  overflow: hidden;
+}
+
+.unit-field input {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.unit-field span {
+  padding: 0 10px 0 2px;
+  flex-shrink: 0;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.unit-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.unit-field input:focus {
+  box-shadow: none;
+}
+
+.vehicle-specs {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+/* =========================
+   YOUR JOURNEY
+========================= */
+
+.journey-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.distance-fields {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.4fr)
+    minmax(0, 1fr);
+
+  gap: 14px;
+}
+
+.trip-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  margin: 24px 0;
+  padding: 0;
+  border: none;
+}
+
+.trip-options legend {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.trip-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.trip-options input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.journey-panel .field-grid {
+  margin-bottom: 24px;
+}
+
+/* =========================
+   CALCULATE BUTTON
+========================= */
+
+.primary-btn {
+  width: 100%;
+  min-height: 49px;
+
+  margin-top: auto;
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--primary);
+  color: #14200c;
+
+  font-weight: 750;
+}
+
+.primary-btn:hover {
+  background: var(--primary-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================
+   VALIDATION
+========================= */
+
+.error {
+  border-color: var(--error) !important;
+}
+
+.unit-field:has(input.error) {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin: 0;
+
+  color: var(--error);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 13px;
+  margin: 12px 0 16px;
+}
+
+.error-message:empty {
+  display: none;
+}
+
+/* =========================
+   RESULTS
+========================= */
+
+.results-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 12px;
+}
+
+.results-heading h2 {
+  margin-bottom: 8px;
+}
+
+.total-cost {
+  margin: 0;
+
+  color: var(--accent);
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 750;
+
+  letter-spacing: -3px;
+  line-height: 1.08;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   RESET BUTTON
+========================= */
+
+.reset-btn {
+  min-height: 38px;
+
+  border-radius: 9px;
+  border: 1px solid var(--line);
+
+  background: transparent;
+  color: var(--text);
+
+  padding: 8px 12px;
+
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reset-btn:hover {
+  background: var(--field);
+}
+
+/* =========================
+   METRICS
+========================= */
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.metric {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: var(--field);
+
+  padding: 14px;
+  min-width: 0;
+}
+
+.metric h3 {
+  margin: 0 0 10px;
+
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.metric p {
+  margin: 0;
+
+  font-size: clamp(20px, 2vw, 29px);
+  font-weight: 720;
+  letter-spacing: -0.7px;
+
+  overflow-wrap: anywhere;
+}
+
+.estimate-note {
+  margin: 16px 0 0;
+
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 820px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+      "vehicle"
+      "journey"
+      "results";
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vehicle-preview {
+    height: 180px;
+  }
+
+  .brand p {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .metric:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .metric p {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 390px) {
+  .app {
+    padding: 12px 10px 20px;
+  }
+
+  .header {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .theme-switch button {
+    width: 34px;
+  }
+
+  .panel {
+    padding: 13px;
+  }
+
+  .field-grid {
+    gap: 9px;
+  }
+
+  .metric {
+    padding: 10px;
+  }
+}
