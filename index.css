@@ -225,23 +225,24 @@ select {
 ========================= */
 
 .vehicle-preview {
-  height: 158px;
-
+  height: 200px;
   background: var(--field);
   border: 1px dashed var(--line);
   border-radius: 12px;
-
   overflow: hidden;
   margin-bottom: 18px;
 
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .vehicle-preview img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
+  min-height: 0;
 }
 
 .vehicle-empty {
