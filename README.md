@@ -41,3 +41,7 @@ For a car averaging 50 UK MPG, with fuel at £1.45 per litre and two travellers,
 The calculator rounds values for display only. Splitting the unrounded total can produce a penny’s difference when adding the displayed shares.
 
 The estimate covers fuel only. Actual consumption varies with traffic, driving style and vehicle load.
+
+## Live Demo 
+
+ https://aledjan1.github.io/FuelRoute-Basic/
